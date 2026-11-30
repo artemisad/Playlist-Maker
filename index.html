@@ -690,6 +690,10 @@
       padding: 0 !important;
       text-align: center !important;
       word-break: break-word;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
     }
 
     .setlist-poster .track-label p.track-artist {
@@ -1866,8 +1870,10 @@
         `html:not(.wom-luna) .poster-frame{border:${dayBorderRule}}`;
       const nightEffectCss =
         "html.wom-luna .setlist-poster::before{background-image:none}";
+      const longSongCss =
+        ".setlist-poster .track-label p.track-song{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}";
 
-      return "<style>" + cssMin + dayEffectCss + nightEffectCss + "</" + "style>" + htmlMin;
+      return "<style>" + cssMin + dayEffectCss + nightEffectCss + longSongCss + "</" + "style>" + htmlMin;
     }
 
     document.getElementById("btnOpenExport").addEventListener("click", () => {
