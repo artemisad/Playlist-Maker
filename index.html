@@ -316,7 +316,6 @@
       background-image:
         radial-gradient(circle at 18% 22%, rgba(210, 207, 218, 0.07) 0%, transparent 45%),
         radial-gradient(circle at 82% 76%, rgba(120, 126, 150, 0.11) 0%, transparent 50%),
-        radial-gradient(circle at 48% 52%, rgba(255, 255, 255, 0.18) 0%, transparent 65%),
         repeating-linear-gradient(
           0deg,
           rgba(230, 230, 240, 0.018) 0px,
@@ -1869,8 +1868,10 @@
       const dayEffectCss =
         "html:not(.wom-luna) .setlist-poster::before{background-image:radial-gradient(circle at 18% 22%,rgba(92,82,70,.08) 0%,transparent 45%),radial-gradient(circle at 82% 76%,rgba(65,58,50,.09) 0%,transparent 50%),repeating-linear-gradient(0deg,rgba(45,40,35,.018) 0px,rgba(45,40,35,.018) 1px,transparent 1px,transparent 3px)}" +
         `html:not(.wom-luna) .poster-frame{border:${dayBorderRule}}`;
+      const nightEffectCss =
+        "html.wom-luna .setlist-poster::before{background-image:radial-gradient(circle at 18% 22%,rgba(210,207,218,.07) 0%,transparent 45%),radial-gradient(circle at 82% 76%,rgba(120,126,150,.11) 0%,transparent 50%),repeating-linear-gradient(0deg,rgba(230,230,240,.018) 0px,rgba(230,230,240,.018) 1px,transparent 1px,transparent 3px)}";
 
-      return "<style>" + cssMin + dayEffectCss + "</" + "style>" + htmlMin;
+      return "<style>" + cssMin + dayEffectCss + nightEffectCss + "</" + "style>" + htmlMin;
     }
 
     document.getElementById("btnOpenExport").addEventListener("click", () => {
