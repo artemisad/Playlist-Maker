@@ -326,6 +326,19 @@
         );
     }
 
+    html:not(.wom-luna) .setlist-poster::before {
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(92, 82, 70, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 76%, rgba(65, 58, 50, 0.09) 0%, transparent 50%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(45, 40, 35, 0.018) 0px,
+          rgba(45, 40, 35, 0.018) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+
     .paper-grain {
       position: absolute;
       inset: 0;
@@ -1825,6 +1838,12 @@
           : config.frame === "none"
           ? "1px solid transparent"
           : `1px solid ${hexToRgba(config.headerColor, 0.72)}`;
+      const dayBorderRule =
+        config.frame === "double"
+          ? `3px double ${hexToRgba("#1e1c1a", 0.72)}`
+          : config.frame === "none"
+          ? "1px solid transparent"
+          : `1px solid ${hexToRgba("#1e1c1a", 0.72)}`;
 
       const isNocturne = config.paperColor.toLowerCase() === "#15161c";
       const dayPaper = "#ffffff";
@@ -1847,8 +1866,11 @@
         .join("");
 
       const htmlMin = `<div class="setlist-poster"><header class="poster-header"><p class="header-left">${escapeHtml(config.leftTitle)}</p><p class="header-center">${escapeHtml(config.centerTitle)}</p><p class="header-right">${escapeHtml(config.rightTitle)}</p></header><section class="poster-frame"><div class="setlist-grid">${cardsMin}</div></section></div>`;
+      const dayEffectCss =
+        "html:not(.wom-luna) .setlist-poster::before{background-image:radial-gradient(circle at 18% 22%,rgba(92,82,70,.08) 0%,transparent 45%),radial-gradient(circle at 82% 76%,rgba(65,58,50,.09) 0%,transparent 50%),repeating-linear-gradient(0deg,rgba(45,40,35,.018) 0px,rgba(45,40,35,.018) 1px,transparent 1px,transparent 3px)}" +
+        `html:not(.wom-luna) .poster-frame{border:${dayBorderRule}}`;
 
-      return "<style>" + cssMin + "</" + "style>" + htmlMin;
+      return "<style>" + cssMin + dayEffectCss + "</" + "style>" + htmlMin;
     }
 
     document.getElementById("btnOpenExport").addEventListener("click", () => {
